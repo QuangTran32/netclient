@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="550" prefWidth="450" stylesheets="@client-style.css" styleClass="root" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.netcafe.netclient.ClientMenuController">
+
+    <top>
+        <VBox spacing="10.0" styleClass="header-box">
+            <HBox alignment="CENTER_LEFT">
+                <Label fx:id="lblPc" style="-fx-text-fill: #38bdf8; -fx-font-size: 20px; -fx-font-weight: 900;" text="PC01" />
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Đăng xuất (Rời máy)" onAction="#logout" styleClass="btn-logout"/>
+            </HBox>
+            <HBox spacing="20">
+                <VBox>
+                    <Label text="Hội viên" style="-fx-text-fill: #94a3b8;"/>
+                    <Label fx:id="lblUser" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 15px;" text="User" />
+                </VBox>
+                <VBox>
+                    <Label text="Số dư" style="-fx-text-fill: #94a3b8;"/>
+                    <Label fx:id="lblBal" style="-fx-text-fill: #4ade80; -fx-font-weight: bold; -fx-font-size: 15px;" text="0 đ"/>
+                </VBox>
+                <VBox>
+                    <Label text="Thời gian còn lại" style="-fx-text-fill: #94a3b8;"/>
+                    <Label fx:id="lblTime" style="-fx-text-fill: #facc15; -fx-font-weight: bold; -fx-font-size: 15px;" text="0h 0m"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE" style="-fx-background-color: transparent;">
+            <tabs>
+                <Tab text="🍔 Đặt Đồ Ăn">
+                    <ScrollPane fitToWidth="true" style="-fx-background: transparent; -fx-background-color: transparent; -fx-padding: 10;">
+                        <VBox fx:id="foodBox" spacing="10"/>
+                    </ScrollPane>
+                </Tab>
+                <Tab text="💬 Hỗ Trợ (Chat)">
+                    <VBox spacing="10" style="-fx-padding: 15;">
+                        <TextArea fx:id="chatArea" VBox.vgrow="ALWAYS" editable="false" styleClass="chat-area"/>
+                        <HBox spacing="10">
+                            <TextField fx:id="chatIn" HBox.hgrow="ALWAYS" promptText="Nhắn cho Admin..." styleClass="chat-input"/>
+                            <Button text="Gửi tin" onAction="#sendChat" styleClass="btn-order"/>
+                        </HBox>
+                    </VBox>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>
